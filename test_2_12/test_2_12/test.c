@@ -15,73 +15,73 @@
 
 
 //2、猜数字游戏
-//#include<stdlib.h>
-//#include<time.h>
-//
-//void menu()
-//{
-//	printf("**************************\n");
-//	printf("**********1.play**********\n");
-//	printf("**********0.exit**********\n");
-//	printf("**************************\n");
-//}
-//
-//void game()
-//{
-//	int r = rand() % 100;
-//	int guess = 0;
-//	int count = 5;
-//	while (count)
-//	{
-//		printf("你还有%d次机会", count);
-//		printf("请输入数字：");
-//		scanf("%d", &guess);
-//		if (guess < r)
-//		{
-//			printf("猜小了\n");
-//		}
-//		else if (guess > r)
-//		{
-//			printf("猜大了\n");
-//		}
-//		else
-//		{
-//			printf("恭喜你，猜对了\n");
-//			break;
-//		}
-//		count--;
-//	}
-//	if (count == 0)
-//	{
-//		printf("你失败了，正确值是%d\n", r);
-//	}
-//}
-//
-//
-//int main()
-//{
-//	int input = 1;
-//	srand((unsigned int)time(NULL));
-//	do
-//	{
-//		menu();
-//		printf("请选择: \n");
-//		scanf("%d", &input);
-//		switch (input)
-//		{
-//		case 1:
-//				game();
-//				break;
-//		case 0:
-//			printf("游戏结束\n");
-//				break;
-//		default:
-//			printf("选择错误，请重新选择\n");
-//				break;
-//		}
-//	} while (input);
-//	return 0;
-//}
+#include<stdlib.h>
+#include<time.h>
+
+void menu()
+{
+	printf("**************************\n");
+	printf("**********1.play**********\n");
+	printf("**********0.exit**********\n");
+	printf("**************************\n");
+}
+
+void game()
+{
+	int r = rand() % 100;
+	int guess = 0;
+	int count = 5;
+	while (count)
+	{
+		printf("你还有%d次机会", count);
+		printf("请输入数字：");
+		scanf("%d", &guess);
+		if (guess < r)
+		{
+			printf("猜小了\n");
+		}
+		else if (guess > r)
+		{
+			printf("猜大了\n");
+		}
+		else
+		{
+			printf("恭喜你，猜对了\n");
+			break;
+		}
+		count--;
+	}
+	if (count == 0)
+	{
+		printf("你失败了，正确值是%d\n", r);
+	}
+}
+
+
+int main()
+{
+	int input = 1;
+	srand((unsigned int)time(NULL));
+	do
+	{
+		menu();
+		printf("请选择: \n");
+		scanf("%d", &input);
+		switch (input)
+		{
+		case 1:
+				game();
+				break;
+		case 0:
+			printf("游戏结束\n");
+				break;
+		default:
+			printf("选择错误，请重新选择\n");
+				break;
+		}
+	} while (input);
+	return 0;
+}
 
 //3、9 9乘法表
 //int main()
@@ -418,26 +418,26 @@
 //	return 0;
 //}
 
-#include<math.h>
-
-int isPrime(int n)
-{
-	for (int i = 2; i < sqrt(n); i++)
-	{
-		if (n % i == 0)
-			return 0;
-	}
-	return 1;
-}
-
-int main()
-{
-	for (int n = 100; n <= 200; n++)
-	{
-		if (isPrime(n))
-		{
-			printf("%d ", n);
-		}
-	}
-	return 0;
-}
+//#include<math.h>
+//
+//int isPrime(int n)
+//{
+//	for (int i = 2; i < sqrt(n); i++)
+//	{
+//		if (n % i == 0)
+//			return 0;
+//	}
+//	return 1;
+//}
+//
+//int main()
+//{
+//	for (int n = 100; n <= 200; n++)
+//	{
+//		if (isPrime(n))
+//		{
+//			printf("%d ", n);
+//		}
+//	}
+//	return 0;
+//}
