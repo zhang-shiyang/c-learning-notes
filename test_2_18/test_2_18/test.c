@@ -42,9 +42,9 @@
 //int main()
 //{
 //	char arr[100];
-//	while (fgets(arr,100,stdin) != NULL)//fget函数-->输入含空格的信息
+//	while (fgets(arr,100,stdin) != NULL)//fget函数-->输入含空格的信息   会自己读取\n放在字符串的最后
 //	{
-//		size_t len = strlen(arr);//此时的strlen(arr)包含\n
+//		size_t len = strlen(arr);//此时的strlen(arr)包含fgets函数赋予的\n
 //		if (arr[len-1] == '\n')//将字符串末尾的\n转变为\0
 //		{
 //			arr[len-1] = '\0';
