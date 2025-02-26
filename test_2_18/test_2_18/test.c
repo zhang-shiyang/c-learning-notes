@@ -60,37 +60,38 @@
 //3、字符串左旋
 // ABCD左旋一个字符得到BCDA     ABCD左旋两个字符得到CDAB
 //    三步反转法  1、先反转前k个  再反转后k个  最后整体反转
-void reverse_string(char arr[], int left,int right)//反转函数
-{
-	while (left < right)
-	{
-		char temp = arr[left];
-		arr[left] = arr[right];
-		arr[right] = temp;
-		left++;
-		right--;
-	}
-}
-void left_reverse(char arr[], int size,int k)//左旋函数
-{
-	if (arr == NULL)//防野指针
-	{
-		;
-	}
-	k = k % size;//防k大于字符串长度
-
-	reverse_string(arr, 0, k - 1);
-	reverse_string(arr, k, size - 1);
-	reverse_string(arr, 0, size - 1);
-
-}
-int main()
-{
-	char arr[100];
-	int k = 0;
-	scanf("%s %d", arr, &k);
-	int length = strlen(arr);
-	left_reverse(arr, length, k);
-	printf("%s", arr);
-	return 0;
-}
+//void reverse_string(char arr[], int left,int right)//反转函数
+//{
+//	while (left < right)
+//	{
+//		char temp = arr[left];
+//		arr[left] = arr[right];
+//		arr[right] = temp;
+//		left++;
+//		right--;
+//	}
+//}
+//void left_reverse(char arr[], int size,int k)//左旋函数
+//{
+//	if (arr == NULL)//防野指针
+//	{
+//		;
+//	}
+//	k = k % size;//防k大于字符串长度
+//
+//	reverse_string(arr, 0, k - 1);
+//	reverse_string(arr, k, size - 1);
+//	reverse_string(arr, 0, size - 1);
+//
+//}
+//int main()
+//{
+//	char arr[100];
+//	int k = 0;
+//	scanf("%s %d", arr, &k);
+//	int length = strlen(arr);
+//	left_reverse(arr, length, k);
+//	printf("%s", arr);
+//	return 0;
+//}
+//
