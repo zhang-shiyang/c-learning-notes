@@ -1,7 +1,6 @@
 #define _CRT_SECURE_NO_WARNINGS 1
 #include<stdio.h>
 //1、猜凶手
-
 //int main()
 //{
 //	//依次假设A,B,C,D是凶手
@@ -59,3 +58,4 @@
 //	}
 //	return 0;
 //}
+
