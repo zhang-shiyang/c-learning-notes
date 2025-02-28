@@ -24,9 +24,9 @@ typedef struct SeqList Contact;
 void ContactInit(Contact* con);
 //通讯录的销毁
 void ContactDesTroy(Contact* con);                                                                                                                       
-//通讯录的添加数据
+//通讯录添加数据
 void ContactAdd(Contact* con);
-//通讯录的删除数据
+//通讯录删除数据
 void ContactDel(Contact* con);
 //通讯录的修改
 void ContactModify(Contact* con);
@@ -34,4 +34,7 @@ void ContactModify(Contact* con);
 void ContactFind(Contact* con);
 //通讯录的展示 
 void ContactShow(Contact* con);
-l;
+//读取文件，导入到通讯录
+void LoadConatct(Contact* con);
+//保存通讯录数据到文件
+void SaveContact(Contact* con);
