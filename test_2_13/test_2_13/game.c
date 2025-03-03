@@ -1,6 +1,6 @@
 #include"game.h"
 //ÆåÅÌ³õÊ¼»¯
-void InitBoard(char arr[ROWS][COLS ], int rows, int cols, char set)//´«¹ıÀ´µÄ¶şÎ¬Êı×éÒªÓĞ²ÎÊı
+void InitBoard(char arr[ROWS][COLS ], int rows, int cols, char set)//setÊÇ×Ö·û
 {
 	for (int i = 0; i < rows; i++)
 	{
@@ -11,41 +11,49 @@ void InitBoard(char arr[ROWS][COLS ], int rows, int cols, char set)//´«¹ıÀ´µÄ¶şÎ
 	}
 }
 
-//ÆåÅÌÄÚÈİµÄ´òÓ¡
-void PrintBoard(char arr[ROWS][COLS], int row, int col)//´ËÊ±ÆåÅÌÒÀ¾ÉÊÇ11*11  Ö»ĞèÒª2-10 ÏÂ±êÒ²¾ÍÊÇ1-9
+//ÆåÅÌÄÚÈİµÄ´òÓ¡£¨9*9£©
+void PrintBoard(char arr[ROWS][COLS], int row, int col)//ÆåÅÌÊÇ11*11(ÏÂ±êÊÇ0-10£©  ´òÓ¡9*9µÄÄÚÈİ£¨ÏÂ±êÊÇ1-9£©
 {
 	printf("------- É¨À× -------\n");
-	for (int i = 0; i <= row; i++)//´òÓ¡×İ×ø±ê  ºá×ÅµÄ
+	//´òÓ¡×İ×ø±ê 
+	for (int i = 0; i <= row; i++)
 	{
 		printf("%d ",i);
 	}
+	//»»ĞĞ
 	printf("\n");
 
 	for (int i = 1; i <= row; i++)
 	{
-		printf("%d ",i);//´òÓ¡ºá×ø±ê
+		//´òÓ¡ºá×ø±ê
+		printf("%d ",i);
+		//´òÓ¡ÆåÅÌĞÅÏ¢
 		for (int j = 1; j <= col; j++)
 		{
 			printf("%c ", arr[i][j]);
 		}
+		//»»ĞĞ
 		printf("\n");
 	}
+	//»»ĞĞ
 	printf("\n");
 }
 
-//ÉèÖÃÆåÅÌµÄÀ×
+//ÉèÖÃ£¨9*9£©ÆåÅÌµÄÀ×
 void SetMine(char arr[ROWS][COLS], int row, int col)
 {
-
-	int count = Easy_count;//Éú³É10¸öÀ×
+	//Éú³É10¸öÀ×
+	int count = Easy_count;
 	while (count)
 	{
-		int x = rand() % row + 1;//%9Éú³É0-8    Ëæ»úÉú³É1-9µÄºá×ø±ê
+		//Ëæ»úÉú³É1 - 9µÄºá×ø±ê
+		int x = rand() % row + 1;//%9Éú³É0-8    
 		int y = rand() % col + 1;
+		//Èç¹û¸ÃÎ»ÖÃÊÇÎŞÀ××´Ì¬£¬¾Í²¼ÖÃÎªÀ×
 		if (arr[x][y] == '0')
 		{
 			arr[x][y] = '1';
-			count--;//²¼ÖÃ³É¹¦²Å¼õÉÙÀ×Êı
+			count--;
 		}
 	}
 }
@@ -53,6 +61,7 @@ void SetMine(char arr[ROWS][COLS], int row, int col)
 //²éÕÒ×ø±êÖÜÎ§µÄÀ×Êı
 int GetMineCount(char arr1[ROWS][COLS],int x,int y)//²éÕÒÖÜÎ§8¸ñÖĞÀ×µÄ¸öÊı
 {
+	//ASCIIÂëÖµÏà¼õµÃµ½µÄ¾ÍÊÇÀ×µÄÊıÁ¿
 	return
 		arr1[x - 1][y - 1] + arr1[x - 1][y] + arr1[x - 1][y + 1] +
 		arr1[x][y - 1] + arr1[x][y + 1] +
@@ -66,12 +75,15 @@ void FindMine(char arr1[ROWS][COLS], char arr2[ROWS][COLS], int row, int col)
 {
 	int x, y;
 	int win = 0;
-	while (win<row*col-Easy_count)//ÓĞÑ­»·¾ÍÒªÓĞbreak  ×î¶àÅÅ²é71´Î
+	//winÊÇÅÅ²é´ÎÊı  ÅÅ²é£¨81-10£©´Î¾ÍÅÅ²éÍê
+	while (win<row*col-Easy_count)
 	{
 		printf("ÇëÊäÈëÒªÅÅ²éµÄ×ø±ê£º");
 		scanf("%d %d", &x, &y);
+		//ÏŞÖÆ×ø±ê±ß½ç
 		if (x >= 1 && x <= row && y >= 1 && y <= col)
 		{	
+			//ÅÅ²éµ½À×Ö±½Ó½áÊø
 			if (arr1[x][y] == '1')
 			{
 				printf("Äã±»Õ¨ËÀÁË£¡\n");
@@ -81,13 +93,16 @@ void FindMine(char arr1[ROWS][COLS], char arr2[ROWS][COLS], int row, int col)
 			}
 			else
 			{
+				//ÅÅ²é¹ıµÄÎ»ÖÃ
 				if (arr2[x][y] != '*')
 				{
 					printf("¸ÃÎ»ÖÃÒÑ¾­±»ÅÅ²é¹ıÁË£¬ÎŞĞèÔÙÅÅ²é\n");
 				}
+				//Õ¹Ê¾À×Êı
 				else
 				{
-					int findcount = GetMineCount(arr1, x, y);//x yÊÇÄ¿Ç°Ëù´¦µÄ×ø±ê  Í³¼ÆÖÜÎ§À×µÄ¸öÊı							
+					//µ÷ÓÃGetMineCountº¯Êı
+					int findcount = GetMineCount(arr1, x, y);						
 					arr2[x][y] = findcount + '0';
 					PrintBoard(arr2, ROW, COL);
 					win++;
@@ -98,6 +113,7 @@ void FindMine(char arr1[ROWS][COLS], char arr2[ROWS][COLS], int row, int col)
 		{
 			printf("ÊäÈëµÄ×ø±ê·Ç·¨£¬ÇëÖØĞÂÊäÈë£º\n");
 		}
+		//ÅÅ²éÍêÓÎÏ·½áÊø
 		if (win == row * col - Easy_count)
 		{
 			printf("¹§Ï²Äã£¬ÅÅÀ×³É¹¦£¡\n");
