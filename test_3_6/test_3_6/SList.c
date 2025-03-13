@@ -59,3 +59,16 @@ void SLTPushFront(SLTNode** pphead, SLTDataType x)
 	newnode->next = *pphead;
 	*pphead = newnode;
 }
+
+//尾删
+void SLTPopBack(SLTNode** pphead)
+{
+	//链表不能为空
+	assert(pphead && *pphead);
+	//链表只有一个节点
+	if ((*pphead)->next == NULL)
+	{
+		free(*pphead);
+		*pphead = NULL;
+	}
+}

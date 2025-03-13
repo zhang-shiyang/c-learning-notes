@@ -29,3 +29,5 @@ void SLTInsett(SLTNode* pos, SLTDataType x);
 void SLTErase(SLTNode** pphead, SLTNode* pos);
 //删除pos之后的节点
 void SLTEraseAfter(SLTNode* pos, SLTDataType x);
+//销毁链表
+void SListDesTroy(SLTNode** pphead);
