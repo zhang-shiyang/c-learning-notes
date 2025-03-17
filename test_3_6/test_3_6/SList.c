@@ -71,4 +71,42 @@ void SLTPopBack(SLTNode** pphead)
 		free(*pphead);
 		*pphead = NULL;
 	}
+	//链表有多个节点
+	SLTNode* prev = *pphead;
+	SLTNode* ptail = *pphead;
+	while (ptail->next)
+	{
+		prev = ptail;
+		ptail = ptail->next;
+	}
+	free(ptail);
+	ptail = NULL;
+	prev->next = NULL;
+}
+
+//头删
+void SLTPopFront(SLTNode** pphead)
+{
+	//链表不能为空
+	assert(pphead && *pphead);
+
+	SLTNode* next = (*pphead)->next;
+	free(*pphead);
+	*pphead = next;
+}
+
+//查找
+SLTNode* SLTFind(SLTNode* phead, SLTDataType x)//返回值为指针,传参传一个头指针
+{
+	SLTNode* pcur = phead;
+	while (pcur)
+	{
+		if (pcur->data == x)
+		{
+			return pcur;
+		}
+		pcur = pcur->next;
+	}
+	//没有找到   pcur==NULL
+	return NULL;
 }
