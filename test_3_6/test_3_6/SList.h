@@ -19,7 +19,7 @@ void SLTPushBack(SLTNode** pphead,SLTDataType x);
 void SLTPopBack(SLTNode** pphead);
 //头删
 void SLTPopFront(SLTNode** pphead);
-//查找
+//查找位置
 SLTNode* SLTFind(SLTNode* phead, SLTDataType x);
 //在指定位置之前插入数据
 void SLTInsert(SLTNode** phead, SLTNode* pos, SLTDataType x);
@@ -28,6 +28,6 @@ void SLTInsett(SLTNode* pos, SLTDataType x);
 //删除pos节点
 void SLTErase(SLTNode** pphead, SLTNode* pos);
 //删除pos之后的节点
-void SLTEraseAfter(SLTNode* pos, SLTDataType x);
+void SLTEraseAfter(SLTNode* pos);
 //销毁链表
 void SListDesTroy(SLTNode** pphead);

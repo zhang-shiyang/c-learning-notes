@@ -42,11 +42,11 @@ void SLTPushBack(SLTNode** pphead, SLTDataType x)
 	else
 	{
 		SLTNode* ptail = *pphead;
-		while (ptail->next)//ptail->next!=NULL
+		//找到尾节点
+		while (ptail->next)
 		{
 			ptail = ptail->next;
-		}
-		//ptail指向的就是尾节点
+		}	
 		ptail->next = newnode;
 	}
 }
@@ -74,6 +74,7 @@ void SLTPopBack(SLTNode** pphead)
 	//链表有多个节点
 	SLTNode* prev = *pphead;
 	SLTNode* ptail = *pphead;
+	//找到尾结点以及前一个节点
 	while (ptail->next)
 	{
 		prev = ptail;
@@ -95,7 +96,7 @@ void SLTPopFront(SLTNode** pphead)
 	*pphead = next;
 }
 
-//查找
+//查找位置
 SLTNode* SLTFind(SLTNode* phead, SLTDataType x)//返回值为指针,传参传一个头指针
 {
 	SLTNode* pcur = phead;
@@ -109,4 +110,90 @@ SLTNode* SLTFind(SLTNode* phead, SLTDataType x)//返回值为指针,传参传一个头指针
 	}
 	//没有找到   pcur==NULL
 	return NULL;
+}
+
+//在指定位置之前插入数据
+void SLTInsert(SLTNode** pphead, SLTNode* pos, SLTDataType x)
+{
+	assert(pphead && *pphead);
+	assert(pos);
+	SLTNode* newnode = SLTBuyNode(x);
+	//若pos==*pphead,说明是头插
+	if (pos == *pphead)
+	{
+		SLTPushFront(pphead, x);
+	}
+	else
+	{
+		SLTNode* prev = *pphead;
+		//找到pos前一位
+		while (prev->next != pos)
+		{
+			prev = prev -> next;//后移一位
+		}
+		//prev->newnode->pos 连接三个元素
+		newnode->next = pos;
+		prev->next = newnode;
+	}
+}
+
+//在指定位置之后插入数据
+void SLTInsertAfter(SLTNode* pos, SLTDataType x)
+{
+	assert(pos);
+	SLTNode* newnode = SLTBuyNode(x);
+	//pos newnode pos->next
+	newnode->next = pos->next;
+	pos->next = newnode;
+}
+
+//删除pos节点
+void SLTErase(SLTNode** pphead, SLTNode* pos)
+{
+	assert(pphead && *pphead);
+	assert(pos);
+	//如果pos是头结点,直接头删
+	if (pos == *pphead)
+	{
+		SLTPopFront(pphead);
+	}
+	//pos不是头结点
+	else
+	{
+		SLTNode* prev = *pphead;
+		//找到pos前一个节点
+		while (prev->next != pos)
+		{
+			prev = prev->next;
+		}
+		//prev pos pos->next
+		prev->next = pos->next;
+		free(pos);
+		pos = NULL;
+	}
+}
+
+//删除pos之后的节点
+void SLTEraseAfter(SLTNode* pos)
+{
+	assert(pos && pos->next);
+	SLTNode* del = pos->next;
+	//pos del del->next
+	pos->next = del->next;
+	free(del);
+	del = NULL;
+}
+
+//销毁链表
+void SListDesTroy(SLTNode** pphead)
+{
+	assert(pphead && *pphead);
+	SLTNode* pcur = *pphead;
+	while (pcur)
+	{
+		SLTNode* next = pcur->next;
+		free(pcur);
+		pcur = next;
+	}
+	*pphead = NULL;
 }
