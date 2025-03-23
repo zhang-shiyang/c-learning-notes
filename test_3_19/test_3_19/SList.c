@@ -1,16 +1,5 @@
 #include"SList.h"
 
-void SLTPrint(SLTNode* phead)
-{
-	SLTNode* pcur = phead;//pcur是当前的指针
-	while (pcur)//pcur!=NULL  pcur没有到达链表的末尾
-	{
-		printf("%d->", pcur->data);//结构体指针访问成员，来访问指针所对应data成员
-		pcur = pcur->next;//构体指针访问成员,来访问pcur指向的next成员，指针next指向当前节点的下一个节点，赋值给pcur
-	}
-	printf("NULL\n");//循环完后打印NULL表示链表的结束
-}
-
 //创建新节点
 SLTNode* SLTBuyNode(SLTDataType x)//创建一个新的节点，类型为SLTNode
 {
@@ -101,7 +90,7 @@ SLTNode* SLTFind(SLTNode* phead, SLTDataType x)//返回值为指针,传参传一个头指针
 	SLTNode* pcur = phead;
 	while (pcur)
 	{
-		if (strcmp(pcur->data, x) == 0)
+		if (strcmp(pcur->data.name, x.name) == 0)
 		{
 			return pcur;
 		}
@@ -196,3 +185,4 @@ void SListDesTroy(SLTNode** pphead)
 	}
 	*pphead = NULL;
 }
+

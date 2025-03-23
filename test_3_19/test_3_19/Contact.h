@@ -30,4 +30,8 @@ void FindContact(contact** con);
 //修改通讯录数据
 void ModifyContact(contact** con);
 //销毁通讯录数据
-void DestrotContcat(contact** con);
+void DestroyContact(contact** con);
+//读取文件，导入到通讯录
+void LoadContact(contact** con);
+//保存通讯录数据到文件
+void SaveContact(contact* con);

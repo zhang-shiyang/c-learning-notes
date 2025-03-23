@@ -29,7 +29,7 @@ SLTNode* SLTFind(SLTNode* phead, SLTDataType x);
 //在指定位置之前插入数据	
 void SLTInsert(SLTNode** phead, SLTNode* pos, SLTDataType x);
 //在指定位置之后插入数据
-void SLTInsett(SLTNode* pos, SLTDataType x);
+void SLTInsertAfter(SLTNode* pos, SLTDataType x);
 //删除pos节点
 void SLTErase(SLTNode** pphead, SLTNode* pos);
 //删除pos之后的节点
