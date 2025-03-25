@@ -16,6 +16,8 @@ typedef struct ListNode
 
 //初始化
 void LTInit(LTNode** pphead);
+//销毁
+void LTDesTroy(LTNode* phead);
 //打印
 void LTPrint(LTNode* phead);
 
@@ -24,3 +26,13 @@ void LTPrint(LTNode* phead);
 void LTPushBack(LTNode* phead,LTDataType x);
 //头插
 void LTPushFront(LTNode* phead,LTDataType x);
+//尾删
+void LTPopBack(LTNode* phead);
+//头删
+void LTPopFront(LTNode* phead);
+//查找
+LTNode* LTFind(LTNode* phead, LTDataType x);
+//在pos位置之后插入数据
+void LTInsert(LTNode* pos, LTDataType x);
+//删除pos节点
+void LTErase(LTNode* pos);
