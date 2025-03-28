@@ -196,10 +196,81 @@ int NextIsFood(pSnakeNode pn, pSnake ps)
 	return (ps->_pFood->x == pn->x && ps->_pFood->y == pn->y);//真返回1，假返回0
 }
 
+void EatFood(pSnakeNode pn, pSnake ps)
+{
+	//头插法
+	ps->_pFood->next = ps->_pSnake;//蛇头挂在食物节点上
+	ps->_pSnake = ps->_pFood;//食物节点作为新的蛇头
+
+	//释放下一个位置的节点
+	free(pn);
+	pn = NULL;
+
+	//打印蛇
+	pSnakeNode cur = ps->_pSnake;
+	while (cur)
+	{
+		SetPos(cur->x, cur->y);
+		wprintf(L"%lc", BODY);
+		cur = cur->next;
+	}
+	ps->_score += ps->_food_weight;
+	//重新创建食物
+	CreateFood(ps);
+}
+
+void NoFood(pSnakeNode pn, pSnake ps)
+{
+	//头插法
+	pn->next = ps->_pSnake;
+	ps->_pSnake = pn;
+
+	pSnakeNode cur = ps->_pSnake;
+	while (cur->next->next != NULL)
+	{
+		SetPos(cur->x, cur->y);
+		wprintf(L"%lc", BODY);
+		cur = cur->next;
+	}
+
+	//把最后一个节点打印成空格
+	SetPos(cur->next->x, cur->next->y);
+	printf("  ");
+
+	//释放最后一个节点
+	free(cur->next);
+
+	//把倒数第二个节点的地址置为NULL
+	cur->next = NULL;
+}
+
+void KillByWall(pSnake ps)
+{
+	if (ps->_pSnake->x == 0 || ps->_pSnake->x == 56 ||
+		ps->_pSnake->y == 0 || ps->_pSnake->y == 26)
+	{
+		ps->_status = KILL_BY_WALL;
+	}
+}
+
+void KillBySelf(pSnake ps)
+{
+	pSnakeNode cur = ps->_pSnake->next;
+	while (cur)
+	{
+		if (cur->x == ps->_pSnake->x && cur->y == ps->_pSnake->y)
+		{
+			ps->_status = KILL_BY_SELF;
+			break;
+		}
+		cur = cur->next;
+	}
+}
+
 void SnakeMove(pSnake ps)
 {
 	//创建一个节点，表示蛇即将到的下一个节点
-	pSnakeNode pNextNode = (pSnakeNode)malloc(sizeof(pSnakeNode));
+	pSnakeNode pNextNode = (pSnakeNode)malloc(sizeof(SnakeNode));
 	if (pNextNode == NULL)
 	{
 		perror("SnakeMove()::malloc()");
@@ -227,7 +298,20 @@ void SnakeMove(pSnake ps)
 		break;
 	}
 
+	//检测下一个坐标是否是食物
+	if (NextIsFood(pNextNode, ps))
+	{
+		EatFood(pNextNode,ps);
+	}
+	else
+	{
+		NoFood(pNextNode,ps);
+	}
 
+	//检测蛇是否撞墙
+	KillByWall(ps);
+	//检测蛇是否撞到自己
+	KillBySelf(ps);
 }
 void GameRun(pSnake ps)
 {
@@ -239,7 +323,7 @@ void GameRun(pSnake ps)
 		SetPos(64, 10);
 		printf("总分数:%d\n", ps->_score);
 		SetPos(64, 11);
-		printf("当前食物的分数:%d\n", ps->_food_weight);
+		printf("当前食物的分数:%2d\n", ps->_food_weight);
 
 		if (KEY_PRESS(VK_UP) && ps->_dir != DOWN)//按了上键且方向不为下
 		{
@@ -289,6 +373,33 @@ void GameRun(pSnake ps)
 		SnakeMove(ps);//蛇走一步的过程
 
 		Sleep(ps->_sleep_time);
+
 	} while (ps->_status==OK);
 	
+}
+
+void GameEnd(pSnake ps)
+{
+	SetPos(24, 12);
+	switch (ps->_status)
+	{
+	case END_NORMAL:
+		wprintf(L"您主动结束游戏\n");
+		break;
+	case KILL_BY_WALL:
+		wprintf(L"您撞到墙上，游戏结束\n");
+		break;
+	case KILL_BY_SELF:
+		wprintf(L"您撞到了自己，游戏结束\n");
+		break;
+	}
+	
+	//释放蛇身的链表
+	pSnakeNode cur = ps->_pSnake;
+	while (cur)
+	{
+		pSnakeNode del = cur;
+		cur = cur->next;
+		free(del);
+	}
 }
