@@ -2,8 +2,9 @@
 #include<stdio.h>
 #include<stdlib.h>//¿ª±Ù¶¯Ì¬ÄÚ´æ
 #include<assert.h>//¶ÏÑÔ
+#include"Contact.h"
 
-typedef int SLDataType;
+typedef PeoInfo SLDataType;
 
 typedef struct SeqList
 {

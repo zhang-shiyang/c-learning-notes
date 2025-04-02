@@ -7,14 +7,14 @@ void SLInit(SL* ps)//结构体指针ps表示指向结构体SL
 	ps->capacity = 0;
 }
 
-void SLPrint(SL s)//传结构体变量
-{
-	//for循环遍历顺序表所有元素并打印
-	for (int i = 0; i < s.size; i++)
-	{
-		printf("%d ", s.arr[i]);
-	}
-}
+//void SLPrint(SL s)//传结构体变量
+//{
+//	//for循环遍历顺序表所有元素并打印
+//	for (int i = 0; i < s.size; i++)
+//	{
+//		printf("%d ", s.arr[i]);
+//	}
+//}
 
 void SLCheckCapacity(SL* ps)
 {
@@ -96,22 +96,22 @@ void SLDestroy(SL* ps)
 	ps->capacity = 0;
 }
 
-int SLFind(SL* ps, SLDataType x)
-{
-	//判空
-	assert(ps);
-	//遍历所有元素
-	for (int i = 0; i < ps->size; i++)
-	{
-		//找到元素返回下标
-		if (ps->arr[i] == x)
-		{
-			return i;
-		}
-	}
-	//没有找到返回-1
-	return -1;
-}
+//int SLFind(SL* ps, SLDataType x)
+//{
+//	//判空
+//	assert(ps);
+//	//遍历所有元素
+//	for (int i = 0; i < ps->size; i++)
+//	{
+//		//找到元素返回下标
+//		if (ps->arr[i] == x)
+//		{
+//			return i;
+//		}
+//	}
+//	//没有找到返回-1
+//	return -1;
+//}
 
 void SLInsert(SL* ps, int pos, SLDataType x)
 {
