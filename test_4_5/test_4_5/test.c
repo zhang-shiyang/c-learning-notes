@@ -680,10 +680,197 @@
 //	return 0;
 //}
 
-//23、递归实现n的k次方(k可正可负)
+//23、递归实现n的k次方(k可正可负,负数有小数)
 //n^k=n*n^(k-1)
+//判断k的正负来计算n的k次方
+//double Pow(double n,int k)
+//{
+//	//k为0
+//	if (k == 0)
+//	{
+//		return 1;
+//	}
+//	//k>0
+//	else if (k > 0)
+//	{
+//		return n * Pow(n, k - 1);
+//	}
+//	//k<0
+//	else
+//	{
+//		return 1.0 / Pow(n, -k);
+//	}
+//}
+//int main()
+//{
+//	double n;
+//	int k;
+//	scanf("%lf %d", &n, &k);
+//	double ret = Pow(n, k);
+//	printf("%.4lf", ret);
+//	return 0;
+//}
+
+//24、计算每一位之和
+//分隔求和
+//int sum(int n)
+//{
+//	//传入0
+//	if (n == 0)
+//	{
+//		return 0;
+//	}
+//	//传入非0
+//	//直接调用递归求和
+//	else
+//	{
+//		return n % 10 + sum(n / 10);
+//	}
+//}
+//
+//int main()
+//{
+//	int n;
+//	scanf("%d", &n);
+//	int ret = sum(n);
+//	printf("%d", ret);
+//	return 0;
+//}
+
+//25、求阶乘
+//n!=n*(n-1)!
+
+//求阶乘
+//int Fac(int n)
+//{
+//	if (n ==0)
+//	{
+//		return 1;
+//	}
+//	else
+//	{
+//		return n * Fac(n - 1);
+//	}
+//
+//}
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d", &n);
+//	int ret = Fac(n);
+//	printf("%d", ret);
+//	return 0;
+//}
+
+//26、打印一个数的每一位
+//  n/10 n%10
+//void Print(int n)
+//{
+//	//如果是负数，先转正
+//	if (n < 0)
+//	{
+//		printf("- ");
+//		n = -n;
+//	}
+//	//如果是两位数以上就要重复使用递归打印
+//	if (n / 10 != 0)
+//	{
+//		Print(n / 10);
+//	}
+//	printf("%d ", n%10);
+//}
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d", &n);
+//	Print(n);
+//	return 0;
+//}
+
+//27、交换两个变量（不创建临时变量）
+//a^a==0,a^0==a
+
+//int main()
+//{
+//	int a = 2;
+//	int b = 5;
+//	
+//	//a^b先赋值给a,a始终没有变化
+//	a = a ^ b;
+//	//抵消b   
+//	b = a ^ b;//b==a
+//	//抵消a
+//	a = a ^ b;//a==b
+//
+//	printf("%d %d", a, b);
+//	return 0;
+//}
+
+//28、计算n二进制中1的个数
+
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d", &n);
+//	//计数
+//	int count = 0;
+//	//遍历32位，右移i位，和1进行&，如果对应是1就++
+//	for (int i = 0; i <= 31; i++)
+//	{
+//		if (((n >> i) & 1)== 1)
+//		{
+//			count++;
+//		}
+//	}
+//	printf("%d", count);
+//	return 0;
+//}
+
+
+//29、分别打印n二进制的奇数位和偶数位
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d", &n);
+//
+//	//打印奇数
+//	//遍历16位,一次跳两格,右移i位和1进行&,再接着打印
+//	printf("奇数位:");
+//	for (int i = 31; i >= 0; i -= 2)
+//	{
+//		int odd_bit = (n >> i) & 1;
+//		printf("%d ", odd_bit);
+//	}
+//
+//	printf("\n");
+//	//打印偶数
+//	//遍历16位，一次跳两格,右移i位和1进行&,再接着打印
+//	printf("偶数位:");
+//	for (int i = 30; i >= 0; i -= 2)
+//	{
+//		int even_bit = (n >> i) & 1;
+//		printf("%d ", even_bit);
+//	}
+//	return 0;
+//}
+
+//30、求两个数二进制中不同位的个数
 int main()
 {
-
+	int n, m;
+	scanf("%d %d", &n, &m);
+	//计数
+	int count = 0;
+	// 先对 n 和 m 进行异或操作
+	int temp = n ^ m;
+	// 统计异或结果中1的个数：遍历32位，右移i位，和1进行&，如果对应是1就++
+	for (int i = 0; i <= 31; i++)
+	{
+		if ((temp >> i) & 1)
+		{
+			count++;
+		}
+	}
+	printf("%d", count);
 	return 0;
 }
