@@ -42,4 +42,4 @@ void SLTErase(SLTNode** pphead, SLTNode* pos);
 void SLTEraseAfter(SLTNode* pos);
 
 //Ïú»ÙÁ´±í
-void SListDesTroy(SLTNode** pphead);
+void SListDestroy(SLTNode** pphead);

@@ -99,3 +99,121 @@ void SLTPopBack(SLTNode** pphead)
 		prev->next = NULL;
 	}
 }
+
+void SLTPopFront(SLTNode** pphead)
+{
+	//判空
+	assert(pphead && *pphead);
+	//记录头结点下一个节点
+	SLTNode* next = (*pphead)->next;
+	//释放头结点
+	free(*pphead);
+	//下一个节点成为新的头结点
+	*pphead = next;
+}
+
+SLTNode* SLTFind(SLTNode** pphead, SLDataType x)
+{
+	//判空
+	assert(pphead);
+	//创建指针指向第一个头结点
+	SLTNode* pcur = *pphead;
+	//遍历单链表
+	while (pcur)
+	{
+		//查看数据是否相同
+		if (pcur->data == x)
+		{
+			return pcur;
+		}
+		pcur = pcur->next;
+	}
+	//没有找到返回NULL
+	return NULL;
+}
+
+
+void SLTInsert(SLTNode** pphead, SLTNode* pos, SLDataType x)
+{
+	assert(pphead && *pphead);
+	assert(pos);
+	//创建新节点
+	SLTNode* newnode = SLTBuyNode(x);
+
+	//如果单链表只有一个节点 就相当于头插
+	if (*pphead == pos)
+	{
+		SLTPushFront(pphead, x);
+	}
+	
+	else
+	{
+		//找到pos前一个节点
+		//先创建指针指向头结点
+		SLTNode* prev = *pphead;
+		//遍历单链表
+		while (prev->next != pos)
+		{
+			prev = prev->next;
+		}
+		//连接newnode和pos
+		newnode->next = pos;
+		//连接prev和newnode
+		prev->next = newnode;
+	}
+}
+
+void SLTInsertAfter(SLTNode* pos, SLDataType x)
+{
+	assert(pos);
+	SLTNode* newnode = SLTBuyNode(x);
+	newnode->next = pos->next;
+	pos->next = newnode;
+
+}
+
+
+void SLTErase(SLTNode** pphead, SLTNode* pos)
+{
+	assert(pphead && *pphead);
+	assert(pos);
+	//如果pos指向头结点
+	if (pos == *pphead)
+	{
+		SLTPopFront(pphead);
+	}	
+	else
+	{
+		SLTNode* prev = *pphead;
+		while (prev->next != pos)
+		{
+			prev = prev->next;
+		}
+		prev->next = pos->next;
+		free(pos);
+		pos == NULL;
+	}
+}
+
+void SLTEraseAfter(SLTNode* pos)
+{
+	assert(pos && pos->next);
+	SLTNode* del = pos->next;
+	pos->next = del->next;
+	free(del);
+	del = NULL;
+}
+
+
+void SListDestroy(SLTNode** pphead)
+{
+	assert(pphead && *pphead);
+	SLTNode* pcur = *pphead;
+	while (pcur)
+	{
+		SLTNode* next = pcur->next;
+		free(pcur);
+		pcur = next;
+	}
+	*pphead = NULL;
+}
