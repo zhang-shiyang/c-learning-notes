@@ -1,4 +1,5 @@
 #pragma once
+#define _CRT_SECURE_NO_WARNINGS
 #define NAME_MAX 10
 #define GENDER_MAX 10
 #define TEL_MAX 20

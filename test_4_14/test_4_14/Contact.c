@@ -1,4 +1,3 @@
-#define _CRT_SECURE_NO_WARNINGS
 #include"Contact.h"
 #include"SList.h"
 
@@ -19,7 +18,7 @@ void LoadContact(contact** con)
 		//将文件数据尾插到通讯录中
 		SLTPushBack(con, info);
 	}
-	printf("历史通讯录数据导入成功！");
+	printf("历史通讯录数据导入成功！\n");
 
 	//有开有闭
 	fclose(pf);
@@ -118,4 +117,57 @@ void FindContact(contact** con)
 		pos->data.tel,
 		pos->data.addr
 	);
+}
+
+void ModifyContact(contact** con)
+{
+	char name[NAME_MAX];
+	printf("请输入要修改的联系人姓名：");
+	scanf("%s", name);
+
+	contact* pos = FindByName(*con, name);
+	if (pos == NULL)
+	{
+		printf("你要修改的联系人不存在！\n");
+		return;
+	}
+
+	//修改下标对应的数据
+	printf("请输入要修改的姓名:");
+	scanf("%s", pos->data.name);
+	printf("请输入要修改的性别:");
+	scanf("%s", pos->data.gender);
+	printf("请输入要修改的年龄:");
+	scanf("%d", &pos->data.age);
+	printf("请输入要修改的电话:");
+	scanf("%s", pos->data.tel);
+	printf("请输入要修改的地址:");
+	scanf("%s", pos->data.addr);
+
+	printf("修改成功！\n");
+}
+
+void SaveContact(contact* con)
+{
+	FILE* pf = fopen("contact.txt", "wb");
+	if (pf == NULL)
+	{
+		perror("fopen fail!");
+		return;
+	}
+	contact* cur = con;
+	while (cur)
+	{
+		//将当前节点对应的联系人数据写入文件
+		fwrite(&(cur->data), sizeof(PeoInfo), 1, pf);
+		cur = cur->next;
+	}
+	printf("保存成功!\n");
+	fclose(pf);
+}
+
+void DestroyContact(contact** con)
+{
+	SaveContact(*con);
+	SListDestroy(con);
 }
