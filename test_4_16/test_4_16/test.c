@@ -567,17 +567,26 @@
 //	return 0;
 //}
 
+//int main()
+//{
+//	int year = 0;
+//	scanf("%d", &year);
+//	if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+//	{
+//		printf("%d是闰年\n",year);
+//	}
+//	else
+//	{
+//		printf("%d不是闰年\n",year);
+//	}
+//	return 0;
+//}
+
+
 int main()
 {
-	int year = 0;
-	scanf("%d", &year);
-	if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
-	{
-		printf("%d是闰年\n",year);
-	}
-	else
-	{
-		printf("%d不是闰年\n",year);
-	}
+	int i = 0, a = 0, b = 2, c = 3;
+	i = a++ && ++b && c++;
+	printf("a=%d  b=%d  c=%d", a, b, c);
 	return 0;
 }
