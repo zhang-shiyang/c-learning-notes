@@ -1,3 +1,4 @@
+ï»¿#define _CRT_SECURE_NO_WARNINGS
 #include<stdio.h>
 
 //int main()
@@ -9,7 +10,7 @@
 //	for (int i = 0; i <= 127; i++)
 //	{
 //		printf("%c ", i);
-//		Ò»ĞĞ´òÓ¡16¸ö×Ö·û
+//		ä¸€è¡Œæ‰“å°16ä¸ªå­—ç¬¦
 //		if (i % 16 == 15)
 //		{
 //			printf("\n");
@@ -24,7 +25,7 @@
 //	for (int i = 0; i <= 127; i++)
 //	{
 //		printf("%c ", i);
-//		//Ò»ĞĞ´òÓ¡16¸ö×Ö·û
+//		//ä¸€è¡Œæ‰“å°16ä¸ªå­—ç¬¦
 //		if (i % 16 == 15)
 //		{
 //			printf("\n");
@@ -88,7 +89,7 @@
 
 //int main()
 //{
-//	//¿ÕÓï¾ä
+//	//ç©ºè¯­å¥
 //	;
 //	return 0;
 //}
@@ -101,7 +102,7 @@
 //
 //int main()
 //{
-//	int ret = Add(2, 3);//º¯Êıµ÷ÓÃÓï¾ä
+//	int ret = Add(2, 3);//å‡½æ•°è°ƒç”¨è¯­å¥
 //	printf("%d\n", ret);
 //	return 0;
 //}
@@ -113,7 +114,7 @@
 //	for (i = 0; i < sz; i++)
 //	{
 //		printf("%d ", arr[i]);
-//	}//¸´ºÏÓï¾ä
+//	}//å¤åˆè¯­å¥
 //}
 //
 //int main()
@@ -124,7 +125,7 @@
 //	{
 //		arr[i] = 10 - i;
 //		printf("%d\n", arr[i]);
-//	}//¸´ºÏÓï¾ä
+//	}//å¤åˆè¯­å¥
 //	return 0;
 //}
 
@@ -156,15 +157,15 @@
 //
 //int main()
 //{
-//	printf("%zd\n", sizeof(char));//×Ö·ûÀàĞÍ  1¸ö×Ö½Ú
-//	printf("%zd\n", sizeof(_Bool));//²¼¶ûÀàĞÍ  1¸ö×Ö½Ú
-//	printf("%zd\n", sizeof(short));//¶ÌÕûĞÍÀàĞÍ  2¸ö×Ö½Ú
-//	printf("%zd\n", sizeof(int));//ÕûĞÍÀàĞÍ  4¸ö×Ö½Ú
-//	printf("%zd\n", sizeof(long));//³¤ÕûĞÍÀàĞÍ 4¸ö×Ö½Ú
-//	printf("%zd\n", sizeof(long long));//³¤³¤ÕûĞÍÀàĞÍ  8¸ö×Ö½Ú
-//	printf("%zd\n", sizeof(float));//¸¡µãĞÍÀàĞÍ  4¸ö×Ö½Ú
-//	printf("%zd\n", sizeof(double));//Ë«¾«¶È¸¡µãĞÍ  8¸ö×Ö½Ú
-//	printf("%zd\n", sizeof(long double));//¸ü¾«È·µÄ¸¡µãĞÍ 8¸ö×Ö½Ú
+//	printf("%zd\n", sizeof(char));//å­—ç¬¦ç±»å‹  1ä¸ªå­—èŠ‚
+//	printf("%zd\n", sizeof(_Bool));//å¸ƒå°”ç±»å‹  1ä¸ªå­—èŠ‚
+//	printf("%zd\n", sizeof(short));//çŸ­æ•´å‹ç±»å‹  2ä¸ªå­—èŠ‚
+//	printf("%zd\n", sizeof(int));//æ•´å‹ç±»å‹  4ä¸ªå­—èŠ‚
+//	printf("%zd\n", sizeof(long));//é•¿æ•´å‹ç±»å‹ 4ä¸ªå­—èŠ‚
+//	printf("%zd\n", sizeof(long long));//é•¿é•¿æ•´å‹ç±»å‹  8ä¸ªå­—èŠ‚
+//	printf("%zd\n", sizeof(float));//æµ®ç‚¹å‹ç±»å‹  4ä¸ªå­—èŠ‚
+//	printf("%zd\n", sizeof(double));//åŒç²¾åº¦æµ®ç‚¹å‹  8ä¸ªå­—èŠ‚
+//	printf("%zd\n", sizeof(long double));//æ›´ç²¾ç¡®çš„æµ®ç‚¹å‹ 8ä¸ªå­—èŠ‚
 //	return 0;
 //}
 
@@ -178,11 +179,11 @@
 //}
 
 
-//int global = 2023;//È«¾Ö±äÁ¿
+//int global = 2023;//å…¨å±€å˜é‡
 //
 //int main()
 //{
-//	int local = 2018;//¾Ö²¿±äÁ¿
+//	int local = 2018;//å±€éƒ¨å˜é‡
 //	printf("%d\n", global);
 //	printf("%d\n", local);
 //	return 0;
@@ -264,7 +265,7 @@
 
 //int main()
 //{
-//	printf("%d is %s",2,"¶ş");
+//	printf("%d is %s",2,"äºŒ");
 //	return 0;
 //}
 
@@ -279,8 +280,304 @@
 //}
 
 
+//int main()
+//{
+//	printf("%10f\n", 12.0);
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	printf("%+d\n", 12); 
+//	printf("%+d\n", -12); 
+//	return 0;
+//}
+
+//int main()
+//{
+//	printf("%.2f\n", 1.2);
+//	return 0;
+//}
+
+
+
+//int main()
+//{
+//	printf("%5.2f\n", 1.2);
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	printf("%*.*f\n", 5, 2, 1.2);
+//	return 0;
+//}
+
+//int main()
+//{
+//	printf("%.5s\n", "hello world");
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	int score = 0;
+//	printf("è¯·è¾“å…¥æˆç»©ï¼š");
+//	scanf("%d", &score);
+//	return 0;
+//}
+
+//int main()
+//{
+//	int n = 0;
+//	char s[5];
+//	scanf("%d %s", &n, s);
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	int x;
+//	float y;
+//	// â½¤â¼¾è¾“â¼Š " -13.45e12# 0"
+//	scanf("%d %f", &x, &y);
+//	printf("%d  %f", x, y);
+//	return 0;
+//}
+
+//int main()
+//{
+//	char name[6];
+//	scanf("%5s", name);
+//	printf("%s", name);
+//	return 0;
+//}
+
+//int main()
+//{
+//	int year = 0;
+//	int month = 0;
+//	int day = 0;
+//	while (scanf("%d %*c %d %*c %d", &year, &month, &day) != EOF)
+//	{
+//		printf("%d %d %d\n", year, month, day);
+//		printf("\n");
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int num = 0;
+//	scanf("%d", &num);
+//	if (num % 2 == 1)
+//	{
+//		printf("%dæ˜¯å¥‡æ•°\n", num);
+//	}
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	int num = 0;
+//	scanf("%d", &num);
+//	if (num % 2 == 1)
+//	{
+//		printf("%dæ˜¯å¥‡æ•°\n", num);
+//	}
+//	else
+//	{
+//		printf("%dæ˜¯å¶æ•°\n", num);
+//	}
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	int num = 0;
+//	scanf("%d", &num);
+//	if (num == 0)
+//		printf("è¾“å…¥çš„æ•°å­—æ˜¯0\n");
+//	else if (num > 0)
+//		printf("è¾“å…¥çš„æ•°å­—æ˜¯æ­£æ•°\n");
+//	else
+//		printf("è¾“å…¥çš„æ•°å­—æ˜¯è´Ÿæ•°\n");
+//
+//	return 0;
+//}
+
+//int main()
+//{
+//	int num = 0;
+//	scanf("%d", &num);
+//	if (num > 0)
+//	{
+//		if (num % 2 == 1)
+//		{
+//			printf("%dæ˜¯å¥‡æ•°\n",num);
+//		}
+//		else
+//		{
+//			printf("%dæ˜¯å¶æ•°\n",num);
+//		}
+//	}
+//	else
+//	{
+//		printf("è¾“å…¥çš„æ•°æ˜¯è´Ÿæ•°\n");
+//	}
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	int age = 0;
+//	scanf("%d", &age);
+//	if (age < 18)
+//	{
+//		printf("å°‘å¹´\n");
+//	}
+//	else
+//	{
+//		if (age < 44)
+//		{
+//			printf("é’å¹´\n");
+//		}
+//		else
+//		{
+//			if (age < 59)
+//			{
+//				printf("ä¸­è€å¹´\n");
+//			}
+//			else
+//			{
+//				if (age < 89)
+//				{
+//					printf("è€å¹´\n");
+//				}
+//				else
+//				{
+//					printf("è€å¯¿æ˜Ÿ\n");
+//				}
+//			}
+//		}
+//	}
+//
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	int a = 0;
+//	int b = 2;
+//	if (a == 1)
+//		if (b == 2)
+//			printf("hehe\n");
+//		else
+//			printf("haha\n");
+//	return 0;
+//}
+
+//int main()
+//{
+//	int a = 0;
+//	int b = 2;
+//	if (a == 1)
+//	{
+//		if (b == 2)
+//			printf("hehe\n");
+//	}
+//	else
+//	{
+//		printf("haha\n");
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int x = 5;
+//	if (x > 3)
+//	{
+//		printf("");
+//	}
+//}
+
+//int main()
+//{
+//	int age = 0;
+//	scanf("%d", &age);
+//	if (age >= 18 && age <= 36)
+//	{
+//		printf("é’å¹´\n");
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int a = 0;
+//	int b = 0;
+//	scanf("%d %d", &a, &b);
+//	int c = a > b ? a : b;
+//	printf("%d\n", c);
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	int flag = 0;
+//	if (!flag)
+//	{
+//		printf("true");
+//	}
+//	else
+//	{
+//		printf("false");
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int month = 0;
+//	scanf("%d", &month);
+//	if (month >= 3 && month <= 5)
+//	{
+//		printf("æ˜¥å­£\n");
+//	}
+//}
+
+//int main()
+//{
+//	int month = 0;
+//	scanf("%d", &month);
+//	if (month == 12 || month == 1 || month == 2)
+//	{
+//		printf("å†¬å­£\n");
+//	}
+//	return 0;
+//}
+
 int main()
 {
-	printf("%10f\n", 12.0);
+	int year = 0;
+	scanf("%d", &year);
+	if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+	{
+		printf("%dæ˜¯é—°å¹´\n",year);
+	}
+	else
+	{
+		printf("%dä¸æ˜¯é—°å¹´\n",year);
+	}
 	return 0;
 }
