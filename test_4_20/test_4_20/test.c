@@ -100,3 +100,284 @@
 //	}
 //	return 0;
 //}
+
+//int main()
+//{
+//	for (int i = 1; i <= 10; i++)
+//	{
+//		printf("%d ", i);
+//	}
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	int i = 0;
+//	int sum = 0;
+//	for (i = 1; i <= 100; i++)
+//	{
+//		if (i % 3 == 0)
+//		{
+//			sum += i;
+//		}
+//	}
+//	printf("%d\n", sum);
+//	return 0;
+//}
+
+//int main()
+//{
+//	int i = 0;
+//	int sum = 0;
+//	for (i = 3; i <= 100; i+=3)
+//	{
+//		if (i % 3 == 0)
+//		{
+//			sum += i;
+//		}
+//	}
+//	printf("%d\n", sum);
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	int i = 1;
+//	do
+//	{
+//		printf("%d ", i);
+//		i++;
+//	} while (i<=10);
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	int count = 0;
+//	int num;
+//	scanf("%d", &num);
+//	do
+//	{ 
+//		count++;
+//		num /= 10;
+//	} while (num);
+//	printf("%d", count);
+//	return 0;
+//}
+
+//int main()
+//{
+//	int i = 1;
+//	while (i <= 3)
+//	{
+//		if (i == 2)
+//		{
+//			printf("%d\n", i);
+//			break;
+//		}
+//		i++;
+//	}
+//
+//	printf("6666");
+//	return 0;
+//}
+
+//int main()
+//{
+//	int i = 1;
+//	while (i <= 10)
+//	{
+//		if (i == 5)
+//		{
+//			break;
+//		}
+//		printf("%d ", i);
+//		i++;
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int i = 1;
+//	while (i <= 8)
+//	{
+//		if (i == 5)
+//		{
+//			i++;
+//			continue;
+//		}
+//		printf("%d ", i);
+//		i++;
+//	}
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	for (int i = 1; i <= 10; i++)
+//	{
+//		if (i == 5)
+//		{
+//			break;
+//		}
+//		printf("%d ", i);
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int i = 1;
+//	for (i = 1; i <= 10; i++)
+//	{
+//		if (i == 5)
+//		{
+//			continue;
+//		}
+//		printf("%d ", i);
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int i = 1;
+//	do
+//	{
+//		if (i == 5)
+//		{
+//			break;
+//		}
+//		printf("%d ", i);
+//		i++;
+//	} while (i <= 10);
+//	return 0;
+//}
+
+//int main()
+//{
+//	int i = 1;
+//	do
+//	{
+//		if (i == 5)
+//		{
+//			continue;
+//		}
+//		printf("%d ", i);
+//		i++;
+//	} while (i <= 10);
+//	return 0;
+//}
+
+//int main()
+//{
+//	for (int num = 100; num <= 200; num++)
+//	{
+//		//先假设是素数
+//		int flag = 1;
+//		//遍历2到自身前一位的数
+//		for (int i = 2; i <= num - 1; i++)
+//		{
+//			//能整除就不是素数，跳出循环。
+//			if (num % i == 0)
+//			{
+//				flag = 0;
+//				break;
+//			}
+//		}
+//		//遍历完都不能整除 就是素数
+//		if (flag == 1)
+//		{
+//			printf("%d ", num);
+//		}
+//	}
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	goto next;
+//	printf("hehe\n");
+//	next:
+//	printf("haha\n");
+//	return 0;
+//}
+
+#include<stdlib.h>
+#include<time.h>
+//int main()
+//{
+//	srand((unsigned int)time(NULL));
+//	printf("%d\n", rand());
+//	printf("%d\n", rand());
+//	return 0;
+//}
+
+
+void menu()
+{
+	printf("**********************************\n");
+	printf("***********   1.play   ***********\n");
+	printf("***********   0.exit   ***********\n");
+	printf("**********************************\n");
+}
+
+void game()
+{
+	int r = rand() % 100;
+	int count = 5;
+	int guess = 0;
+	while (count)
+	{
+		printf("请输入数字:");
+		scanf("%d", &guess);
+		if (guess > r)
+		{
+			printf("猜大了\n");
+		}
+		else if (guess < r)
+		{
+			printf("猜小了\n");
+		}
+		else
+		{
+			printf("恭喜你，猜对了\n");
+		}
+		count--;
+		if (count == 0)
+		{
+			printf("你失败了，正确值是%d\n", r);
+		}
+	}
+}
+
+int main()
+{
+	srand((unsigned int)time(NULL));
+	int input = 0;
+	do
+	{
+		menu();
+		printf("请选择: \n");
+		scanf("%d", &input);
+		switch (input)
+		{
+		case 1:
+			game();
+			break;
+		case 0:
+			printf("游戏结束...\n");
+			break;
+		default:
+			printf("选择错误，请重新选择:\n");
+			break;
+		}
+
+	} while (input==0);
+}
