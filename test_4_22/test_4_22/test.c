@@ -226,17 +226,77 @@
 //	printf("%.2lf\n", b);
 //	return 0;
 //}
-int Add(int x, int y)
-{
-	return x + y;
-}
+//int Add(int x, int y)
+//{
+//	return x + y;
+//}
+//
+//int main()
+//{
+//	int a = 0;
+//	int b = 0;
+//	scanf("%d %d", &a, &b);
+//	int c = Add(a, b);
+//	printf("%d", c);
+//	return 0;
+//}
 
-int main()
-{
-	int a = 0;
-	int b = 0;
-	scanf("%d %d", &a, &b);
-	int c = Add(a, b);
-	printf("%d", c);
-	return 0;
-}
+//void set_arr(int arr[], int len)
+//{
+//	for (int i = 0; i < len; i++)
+//	{
+//		arr[i] = -1;
+//	}
+//}
+//
+//void print_arr(int arr[], int len)
+//{
+//	for (int i = 0; i < len; i++)
+//	{
+//		printf("%d ", arr[i]);
+//	}
+//}
+//
+//int main()
+//{
+//	int arr[] = { 1,2,3,4,5,6,7,8,9,10 };
+//	int len = sizeof(arr) / sizeof(arr[0]);
+//	set_arr(arr, len);
+//	print_arr(arr, len);
+//	return 0;
+//}
+
+//
+//int isleapyear(int year)
+//{
+//	return (((year % 4 == 0) && (year % 100 != 0)) || (year % 400 == 0));
+//
+//}
+//
+//
+//int getdays(i
+//
+//
+//int main()
+//{
+//	int year = 0;
+//	int month = 0;
+//	printf("请输入年份:");
+//	scanf("%d", &year);
+//	printf("请输入月份:");
+//	scanf("%d", &month);
+//	int day = getdays(year, month);
+//	printf("%d年的%d月份有%d天\n", year, month, day);
+//	return 0;
+//}nt year, int month)
+//{
+//	int days[] = { 0,31,28,31,30,31,30,31,31,30,31,30,31 };
+//	if (isleapyear(year) && month == 2)
+//	{
+//		return 29;
+//	}
+//	else
+//	{
+//		return days[month];
+//	}
+//}
