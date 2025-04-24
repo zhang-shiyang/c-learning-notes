@@ -60,9 +60,18 @@ void SetMine(char board[ROWS][COLS], int row, int col)
 
 int GetMineCount(char mine[ROWS][COLS], int x, int y)
 {
-	return mine[x - 1][y + 1] + mine[x - 1][y] + mine[x - 1][y - 1] +
-		   mine[x][y + 1] + mine[x][y - 1] +
-		   mine[x + 1][y + 1] + mine[x + 1][y] + mine[x + 1][y - 1] - 8 * '0';
+	int count = 0;
+	for (int i = x - 1; i <= x + 1; i++)
+	{
+		for (int j = y - 1; j <= y + 1; j++)
+		{
+			if (i >= 1 && i <= ROW && j >= 1 && j <= COL)
+			{
+				count += mine[i][j] - '0';
+			}
+		}
+	}
+	return count;
 }
 
 
