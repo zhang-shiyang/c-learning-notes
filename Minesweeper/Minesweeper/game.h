@@ -1,5 +1,6 @@
 #pragma once
 #include<stdio.h>
+#include<stdlib.h>//randº¯Êý
 #include<time.h>//Ê±¼ä´Á
 
 #define EASY_COUNT 10
