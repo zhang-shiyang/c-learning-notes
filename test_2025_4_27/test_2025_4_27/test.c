@@ -91,12 +91,53 @@
 //}
 
 
-int main()
-{
-	int a = 13;
-	a = (1 << 4) | a;
-	printf("a = %d\n", a);
-	a = ~(1 << 4) & a;
-	printf("a = %d\n", a);
-	return 0;
-}
+//int main()
+//{
+//	int a = 13;
+//	a = (1 << 4) | a;
+//	printf("a = %d\n", a);
+//	a = ~(1 << 4) & a;
+//	printf("a = %d\n", a);
+//	return 0;
+//}
+
+//int main()
+//{
+//	int a = 1;
+//	int b = 2;
+//	int c = (a > b, a = b + 10, b = a + 1);
+//	printf("%d\n", c);//13
+//	return 0;
+//}
+
+//struct Stu
+//{
+//	char name[15];
+//	int age;
+//}s1={"张三",20};//直接初始化
+//
+////struct Stu s1 = { "zhangsan",20 };//直接初始化
+//
+////struct Stu s2 = {.age = 20,.name = "lisi" };//指定初始化
+//
+//int main()
+//{
+//	printf("%s %d\n", s1.name, s1.age);
+//	return 0;
+//}
+
+//struct Stu
+//{
+//	char name[15];
+//	int age;
+//};
+//
+//struct Stu s = { .name = "李四",.age = 21 };
+//struct Stu* p = &s;
+//
+//int main()
+//{
+//	printf("%s %d\n", p->name, p->age);
+//	return 0;
+//}
+
