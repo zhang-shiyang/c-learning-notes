@@ -975,42 +975,138 @@
 //	return 0;
 //}
 
+//int main()
+//{
+//	int a[3][4] = { 0 };
+//
+//	//特例：计算整个二维数组大小  3*4*4=48个字节
+//	printf("%d\n", sizeof(a));
+//
+//	//二维数组第一行第一个元素  大小4个字节
+//	printf("%d\n", sizeof(a[0][0]));
+//
+//	//二维数组第一行 大小4*4=16个字节
+//	printf("%d\n", sizeof(a[0]));
+//
+//	//这里a[0]表示二维数组第一行第一个元素地址&a[0][0]  +1是第一行第二个元素地址&a[0][1]  地址大小4/8个字节
+//	printf("%d\n", sizeof(a[0] + 1));
+//
+//	//第一行第二个元素 大小4个字节
+//	printf("%d\n", sizeof(*(a[0] + 1)));
+//
+//	//a表示二维数组首元素地址，也就是第一行地址，+1是第二行地址  地址大小4/8个字节
+//	printf("%d\n", sizeof(a + 1));
+//
+//	//第二行 大小4*4=16个字节
+//	printf("%d\n", sizeof(*(a + 1)));
+//
+//	//&a[0]是第一行地址，+1是第二行地址 地址大小4/8个字节
+//	printf("%d\n", sizeof(&a[0] + 1));
+//
+//	///第二行 大小4*4=16个字节
+//	printf("%d\n", sizeof(*(&a[0] + 1)));
+//
+//	//二维数组首元素，也就是第一行 大小4*4=16个字节
+//	printf("%d\n", sizeof(*a));
+//	
+//	//第四行 大小4*4=16个字节
+//	printf("%d\n", sizeof(a[3]));
+//
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	int a[5] = { 1,2,3,4,5 };
+//	int* ptr = (int*)(&a + 1);
+//	printf("%d %d\n", *(a + 1), *(ptr - 1));
+//	return 0;
+//}
+
+//int main()
+//{
+//	int a[3][2] = { (0,1),(2,3),(4,5) };//二维数组
+//	int* p;
+//	p = a[0];//a[0]是第一行的数组名，数组名表示首元素的地址，其实就是&a[0][0]这个地址
+//	printf("%d", p[0]);//p[0]=*(p+0)=*p 对p解引用也就是首元素
+//	return 0;
+//}
+//
+//int main()
+//{
+//	int a[3][2] = { (0,1),(2,3),(4,5) };
+//	int* p;
+//	p = a[0];
+//	printf("%d", p[0]);
+//	return 0;
+//}
+
+//int main()
+//{
+//	int a[5][5];//5列可以排成一行来看
+//	int(*p)[4];//p是一个数组指针，p指向的数组是4个整型元素的，p是以四个元素为一组
+//	p = a;//p会在a的基础上进行自己的逻辑运算
+//	printf("%p,%d\n", &p[4][2] - &a[4][2], &p[4][2] - &a[4][2]);//FFFFFFFC , -4
+//	return 0;
+//}
+
+//int main()
+//{
+//	int a[5][5];
+//	int(*p)[4];
+//	p = a;
+//	printf("%p %d\n", &p[4][2] - &a[4][2], &p[4][2] - &a[4][2]);
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	int aa[2][5] = { 1,2,3,4,5,6,7,8,9,10 };
+//	int* ptr1 = (int*)(&aa + 1);
+//	int* ptr2 = (int*)(*(aa + 1));
+//	printf("%d %d\n", *(ptr1 - 1), *(ptr2 - 1));
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	char* a[] = { "work","at","alibaba" };
+//	char** pa = a;
+//	pa++;
+//	printf("%s\n", *pa);
+//	return 0;
+//}
+
+
+//int main()
+//{
+//	char* c[] = { "ENTER","NEW","POINT","FIRST" };
+//	char** cp[] = { c + 3,c + 2,c + 1,c };
+//	char** cpp = cp;
+//	printf("%s\n", **++cpp);//POINT
+//	printf("%s\n", *-- * ++cpp + 3);//ER
+//	printf("%s\n", *cpp[-2] + 3);//ST
+//	printf("%s\n", cpp[-1][-1] + 1);//EW
+//	return 0;
+//}
+
+
+struct Test
+{
+	int Num;
+	char* pcName;
+	short sDate;
+	char cha[2];
+	short sBa[4];
+}*p = (struct Test*)0x100000;
+
 int main()
 {
-	int a[3][4] = { 0 };
-
-	//特例：计算整个二维数组大小  3*4*4=48个字节
-	printf("%d\n", sizeof(a));
-
-	//二维数组第一行第一个元素  大小4个字节
-	printf("%d\n", sizeof(a[0][0]));
-
-	//二维数组第一行 大小4*4=16个字节
-	printf("%d\n", sizeof(a[0]));
-
-	//这里a[0]表示二维数组第一行第一个元素地址&a[0][0]  +1是第一行第二个元素地址&a[0][1]  地址大小4/8个字节
-	printf("%d\n", sizeof(a[0] + 1));
-
-	//第一行第二个元素 大小4个字节
-	printf("%d\n", sizeof(*(a[0] + 1)));
-
-	//a表示二维数组首元素地址，也就是第一行地址，+1是第二行地址  地址大小4/8个字节
-	printf("%d\n", sizeof(a + 1));
-
-	//第二行 大小4*4=16个字节
-	printf("%d\n", sizeof(*(a + 1)));
-
-	//&a[0]是第一行地址，+1是第二行地址 地址大小4/8个字节
-	printf("%d\n", sizeof(&a[0] + 1));
-
-	///第二行 大小4*4=16个字节
-	printf("%d\n", sizeof(*(&a[0] + 1)));
-
-	//二维数组首元素，也就是第一行 大小4*4=16个字节
-	printf("%d\n", sizeof(*a));
-	
-	//第四行 大小4*4=16个字节
-	printf("%d\n", sizeof(a[3]));
-
+	printf("%p\n", p + 0x1);
+	printf("%p\n", (unsigned long)p + 0x1);
+	printf("%p\n", (unsigned int*)p + 0x1);
 	return 0;
 }
