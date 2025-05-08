@@ -1,4 +1,4 @@
-#define _CRT_SECURE_NO_WARNINGS 1
+﻿#define _CRT_SECURE_NO_WARNINGS 1
 #include<stdio.h>
 
 //int main()
@@ -11,9 +11,9 @@
 //{
 //	int n = 1;
 //	if (*(char*)&n == 1)
-//		printf("С��\n");
+//		printf("小端\n");
 //	else
-//		printf("���\n");
+//		printf("大端\n");
 //	return 0;
 //}
 
@@ -29,9 +29,9 @@
 //{
 //	int ret = check_sys();
 //	if (ret == 1)
-//		printf("С��\n");
+//		printf("小端\n");
 //	else
-//		printf("���\n");
+//		printf("大端\n");
 //	return 0;
 //}
 
@@ -86,15 +86,78 @@
 
 
 
-#include<windows.h>
+//#include<windows.h>
+//
+//int main()
+//{
+//	unsigned int i;
+//	for (i = 9; i >= 0; i--)
+//	{
+//		printf("%u\n", i);
+//		Sleep(1000);
+//	}
+//	return 0;
+//}
+
+
+
+//X86环境 小端字节序 
+//int main()
+//{
+//	int a[4] = { 1,2,3,4 };
+//	int* ptr1 = (int*)(&a + 1);
+//	int* ptr2 = (int*)((int)a + 1);
+//	printf("%x,%x", ptr1[-1], *ptr2);
+//	return 0;
+//}
+
+
+
+//int main()
+//{
+//	int n = 9;
+//	float* pFloat = (float*)&n;
+//	printf("n的值：%d\n", n);
+//	printf("*pFloat的值：%f\n", *pFloat);
+//
+//	*pFloat = 9.0;
+//	printf("n的值：%d\n", n);
+//	printf("*pFloat的值：%f\n", *pFloat);
+//	return 0;
+//}
+
+
+//struct Stu
+//{
+//	char name[20]; //姓名
+//	int age;       //年龄 
+//	char gender[5];//性别 
+//	char id[20];   //学号 
+//};
+//
+//int main()
+//{
+//	struct Stu s = { .name = "张三", .age = 20, .id = "2023211270", .gender = "男" };
+//	printf("%-10s %-4s %-4s %-10s\n", "姓名", "年龄", "性别", "学号");
+//	printf("%-10s %-4d %-4s %-10s ",
+//		s.name,
+//		s.age,
+//		s.gender,
+//		s.id
+//	);
+//	return 0;
+//}
+
+
+struct
+{
+	char c;
+	int i;
+	double d;
+}s = { 'x',100,3.14 };
 
 int main()
 {
-	unsigned int i;
-	for (i = 9; i >= 0; i--)
-	{
-		printf("%u\n", i);
-		Sleep(1000);
-	}
+	printf("%c %d %lf\n", s.c, s.i, s.d);
 	return 0;
 }
