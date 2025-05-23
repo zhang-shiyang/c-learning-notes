@@ -44,10 +44,54 @@
 //	return 0;
 //}
 
-#define Malloc(n,type) (type*)malloc(n*sizeof(type))
-int main()
-{
-	int* p = Malloc(10, int);
+//#define Malloc(n,type) (type*)malloc(n*sizeof(type))
+//int main()
+//{
+//	int* p = Malloc(10, int);
+//
+//	return 0;
+//}
 
-	return 0;
-}
+//#define Print(n,format) printf("the value of "#n" is "format"\n",n);
+//
+//int main()
+//{
+//	int a = 1;
+//	Print(a, "%d");
+//
+//	float f = 5.6f;
+//	Print(f, "%f");
+//
+//	return 0;
+//}
+
+//int int_max(int x, int y)
+//{
+//	return x > y ? x : y;
+//}
+//
+//float float_max(float x, float y)
+//{
+//	return x > y ? x : y;
+//}
+
+//#define GENERIC_MAX(type) \
+//        type type##_max(type x,type y)\
+//       {         \
+//           return x>y?x:y;\
+//       }
+//
+////定义函数
+//GENERIC_MAX(int);//int_max
+//GENERIC_MAX(float);//float_max
+//
+//
+//int main()
+//{
+//    int r1 = int_max(3, 5);
+//    printf("%d\n", r1);
+//
+//    float r2 = float_max(3.1f, 4.5f);
+//    printf("%f\n", r2);
+//    return 0;
+//}
