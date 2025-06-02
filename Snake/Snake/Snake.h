@@ -1,7 +1,7 @@
 #pragma once
 #include<stdio.h>
 #include<stdlib.h>
-#include<Windows.h>
+#include<windows.h>
 #include<stdbool.h>
 #include<time.h>
 
@@ -10,27 +10,26 @@
 #define WALL L'□'
 #define BODY L'●'
 #define FOOD L'★'
-//类型的声明
 
 //蛇的方向
 enum DIRECTION
 {
 	UP = 1,
-    DOWN,
-    LEFT,
-    RIGHT
+	DOWN,
+	LEFT,
+	RIGHT
 };
 
 //蛇的状态
 enum GAME_STATUS
 {
-	OK,//正常
+	OK,//正常运行
 	KILL_BY_WALL,//撞墙
-	KILL_BY_SELF,//撞到自己
-	END_NORMAL//正常退出
+	KILL_BY_SELF,//咬到自己
+	END_NORMAL//正常结束
 };
 
-//蛇身的节点类型
+//蛇身的节点
 typedef struct SnakeNode
 {
 	//坐标
@@ -38,8 +37,8 @@ typedef struct SnakeNode
 	int y;
 	//指向下一个节点的指针
 	struct SnakeNode* next;
-}SnakeNode,*pSnakeNode;
-//typedef struct SnakeNode* pSnakeNode;
+}SnakeNode, * pSnakeNode;
+
 
 //贪吃蛇
 typedef struct Snake
@@ -51,32 +50,32 @@ typedef struct Snake
 	int _food_weight;//一个食物的分数
 	int _score;//总成绩
 	int _sleep_time;//休息时间，时间越短，速度越快
-}Snake,*pSnake;
+}Snake, * pSnake;
 
-//函数的声明
+
 //定位光标的位置
 void SetPos(short x, short y);
 
 //游戏的初始化
 void GameStart(pSnake ps);
 
-//欢迎界面的打印
+//欢迎界面
 void WelcomeToGame();
 
 //创建地图
 void CreateMap();
 
 //初始化蛇身
-void InitSnake(pSnake ps);	
+void InitSnake(pSnake ps);
 
 //游戏运行的逻辑
 void GameRun(pSnake ps);
 
-//蛇的移动-走一步
+//蛇的移动（走一步）
 void SnakeMove(pSnake ps);
 
 //判断下一个坐标是否是食物
-int NextIsFood(pSnakeNode pn,pSnake ps);
+int NextIsFood(pSnakeNode pn, pSnake ps);
 
 //下一个位置是食物，就吃掉食物
 void EatFood(pSnakeNode pn, pSnake ps);
