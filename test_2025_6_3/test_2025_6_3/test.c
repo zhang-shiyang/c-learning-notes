@@ -60,10 +60,15 @@ void test()
 	LTNode* plist = NULL;
 	LTInit(&plist);
 
-	LTPushFront(plist, 1);
-	LTPushFront(plist, 2);
-	LTPushFront(plist, 3);
-	LTPushFront(plist, 4);
+	LTPushBack(plist, 1);
+	LTPushBack(plist, 2);
+	LTPushBack(plist, 3);
+	LTPushBack(plist, 4);
+	printf("销毁前：");
+	LTPrint(plist);
+
+	LTDesTroy(plist);
+	printf("销毁后：");
 	LTPrint(plist);
 }
 
