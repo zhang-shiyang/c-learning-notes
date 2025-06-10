@@ -10,12 +10,7 @@ int main()
 	STPush(&s, 3);
 	STPush(&s, 4);
 
-
-	while (!STEmpty(&s))
-	{
-		printf("%d ", STTop(&s));
-		STPop(&s);
-	}
+	printf("%d\n", STSize(&s));
 
 	STDestroy(&s);
 	return 0;
