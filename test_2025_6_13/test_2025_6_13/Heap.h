@@ -40,3 +40,6 @@ HPDataType HPTop(HP* php);
 
 //╤я╣деп©у
 bool HPEmpty(HP* php);
+
+//╤я╣деепР
+void HPSort(HPDataType* a, int n);
