@@ -1,6 +1,11 @@
 #define _CRT_SECURE_NO_WARNINGS 
 #include<stdio.h>
-int main()
-{
 
-}
+struct ListNode
+{
+	int val;
+	
+};
+
+//ÒÆ³ıÁ´±íÔªËØ
+
