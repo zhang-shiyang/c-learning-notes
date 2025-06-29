@@ -28,6 +28,11 @@ void testHeap1()
 	HPDestroy(&hp);
 }
 
+void testHeap2()
+{
+
+}
+
 int main()
 {
 	testHeap1();
