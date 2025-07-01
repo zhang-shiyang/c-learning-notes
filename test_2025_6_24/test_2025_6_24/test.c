@@ -156,3 +156,60 @@ BTNode* CreatBinaryTree()
 
     return node1;
 }
+
+//前序
+void PrevOrder(BTNode* root)
+{
+    //访问到空节点
+    if (root == NULL)
+    {
+        printf("N ");
+        return;
+    }
+
+    printf("%d ", root->data);
+    PrevOrder(root->left);
+    PrevOrder(root->right);
+}
+
+
+//中序
+//void InOrder(BTNode* root)
+//{
+//    //访问到空节点
+//    if (root == NULL)
+//    {
+//        printf("N ");
+//        return;
+//    }
+//
+//    InOrder(root->left);
+//    printf("%d ", root->data);
+//    InOrder(root->right);
+//}
+
+//后序
+void PostOrder(BTNode* root)
+{
+    //访问到空节点
+    if (root == NULL)
+    {
+        printf("N ");
+        return;
+    }
+
+    PostOrder(root->left);
+    PostOrder(root->right);
+    printf("%d ", root->data);
+}
+
+int main()
+{
+
+    BTNode* root = CreatBinaryTree();
+    printf("后序遍历结果：");
+    PostOrder(root);
+    printf("\n");
+
+    return 0;
+}
