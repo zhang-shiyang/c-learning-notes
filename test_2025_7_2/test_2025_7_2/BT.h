@@ -31,3 +31,9 @@ int TreeLeafSize(BTNode* root);
 
 //高度
 int TreeHeight(BTNode* root);
+
+//第k层的节点个数
+int TreeLevelKSize(BTNode* root, int k);
+
+//查找值为x的节点
+BTNode* TreeFind(BTNode* root, int x);

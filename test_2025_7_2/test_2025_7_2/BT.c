@@ -110,3 +110,40 @@ int TreeHeight(BTNode* root)
     return leftHeight > rightHeight ?
         leftHeight + 1 : rightHeight + 1;
 }
+
+int TreeLevelKSize(BTNode* root, int k)
+{
+    if (root == NULL)
+        return 0;
+
+    if (k == 1)
+        return 1;
+
+    //子问题
+    return TreeLevelKSize(root->left, k - 1) + 
+        TreeLevelKSize(root->right, k - 1);
+}
+
+BTNode* TreeFind(BTNode* root,int x)
+{
+    if (root == NULL)
+        return NULL;
+
+    if (root->data == x)
+        return root;
+
+    //先找左子树
+    BTNode* ret1 = TreeFind(root->left, x);
+    //找到了
+    if (ret1)
+        return ret1;
+
+    //再找右子树
+    BTNode* ret2 = TreeFind(root->right, x);
+    //找到了
+    if (ret2)
+        return ret2;
+
+    //遍历整个二叉树都没有找到
+    return NULL;
+}
