@@ -1,13 +1,23 @@
 #define _CRT_SECURE_NO_WARNINGS 1
 #include<stdio.h>
 #include<stdbool.h>
+#include<stdlib.h>
 
-struct TreeNode
+//struct TreeNode
+//{
+//    int val;
+//    struct TreeNode* left;
+//    struct TreeNode* right;
+//};
+
+typedef struct TreeNode
 {
     int val;
     struct TreeNode* left;
     struct TreeNode* right;
-};
+}BTNode;
+
+
 
 //单值二叉树
 bool isUnivalTree(struct TreeNode* root)
@@ -65,16 +75,16 @@ bool isSymmetric(struct TreeNode* root)
 //一棵树是另一棵树的子树
 
 //比较两树是否相等
-bool isSameTree(struct TreeNode* p, struct TreeNode* q)
-{
-    if (p == NULL && q == NULL)
-        return true;
-
-    if (p == NULL || q == NULL)
-        return false;
-
-    return (p->val == q->val) && isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
-}
+//bool isSameTree(struct TreeNode* p, struct TreeNode* q)
+//{
+//    if (p == NULL && q == NULL)
+//        return true;
+//
+//    if (p == NULL || q == NULL)
+//        return false;
+//
+//    return (p->val == q->val) && isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
+//}
 
  bool isSubtree(struct TreeNode* root, struct TreeNode* subRoot)
 {
@@ -86,3 +96,92 @@ bool isSameTree(struct TreeNode* p, struct TreeNode* q)
 
      return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);
 }
+
+
+ //前序遍历创建树
+ BTNode* CreateTree(char* a, int* pi)
+ {
+     if (a[*pi] == '#')
+     {
+         (*pi)++;
+         return NULL;
+     }
+
+     BTNode* root = (BTNode*)malloc(sizeof(BTNode));
+     root->val = a[*pi];
+     (*pi)++;
+
+     root->left = CreateTree(a, pi);
+     root->right = CreateTree(a, pi);
+
+     return root;
+ }
+
+
+ //前序遍历打印树
+ void PrevPrint(BTNode* root)
+ {
+     if (root == NULL)
+     {
+         printf("# ");
+         return;
+     }
+
+     printf("%c ", root->val);
+     PrevPrint(root->left);
+     PrevPrint(root->right);
+ }
+
+
+ int main()
+ {
+     char a[30] = "ABD##E#H##CF##G## ";
+     int i = 0;
+     BTNode* root = CreateTree(a, &i);
+     PrevPrint(root);
+     return 0;
+ }
+
+
+
+ //二叉树的前序遍历
+ int TreeSize(struct TreeNode* root)
+ {
+     return root == NULL ? 0 : TreeSize(root->left) + TreeSize(root->right) + 1;
+ }
+
+ void PrevOrder(struct TreeNode* root, int* a, int* pi)
+ {
+     if (root == NULL)
+     {
+         return;
+     }
+
+     a[(*pi)++] = root->val;
+
+     PrevOrder(root->left, a, pi);
+     PrevOrder(root->right, a, pi);
+ }
+
+ int* preorderTraversal(struct TreeNode* root, int* returnSize) 
+ {
+     *returnSize = TreeSize(root);
+     int* a = (int*)malloc(sizeof(int) * (*returnSize));
+     int i = 0;
+     PrevOrder(root, a, &i);
+     return a;
+ }
+
+
+ //二叉树的销毁
+ void TreeDestroy(BTNode* root)
+ {
+     if (root == NULL)
+         return;
+    
+     TreeDestroy(root->left);
+     TreeDestroy(root->right);
+     free(root);
+ }
+
+
