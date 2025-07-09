@@ -14,7 +14,7 @@ void QueueDestroy(Queue* pq)
 	assert(pq);
 
 	QNode* cur = pq->phead;
-	while (pq->phead)
+	while (cur)
 	{
 		QNode* next = cur->next;
 		free(cur);

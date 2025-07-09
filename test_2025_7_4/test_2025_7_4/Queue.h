@@ -5,7 +5,7 @@
 #include<stdbool.h>
 
 //╤сап
-typedef int QDataType;
+typedef struct TreeNode* QDataType;
 typedef struct QueueNode
 {
 	struct QueueNode* next;

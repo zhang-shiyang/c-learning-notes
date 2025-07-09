@@ -3,6 +3,7 @@
 #include<stdbool.h>
 #include<stdlib.h>
 
+#include"Queue.h"
 //struct TreeNode
 //{
 //    int val;
@@ -17,6 +18,42 @@ typedef struct TreeNode
     struct TreeNode* right;
 }BTNode;
 
+
+
+BTNode* BuyNode(int x)
+{
+    BTNode* node = (BTNode*)malloc(sizeof(BTNode));
+    if (node == NULL)
+    {
+        perror("malloc fail");
+        return NULL;
+    }
+
+    node->val = x;
+    node->left = NULL;
+    node->right = NULL;
+
+    return node;
+}
+
+//手搓二叉树
+BTNode* CreateBinaryTree()
+{
+    BTNode* node1 = BuyNode(1);
+    BTNode* node2 = BuyNode(2);
+    BTNode* node3 = BuyNode(3);
+    BTNode* node4 = BuyNode(4);
+    BTNode* node5 = BuyNode(5);
+    BTNode* node6 = BuyNode(6);
+
+    node1->left = node2;
+    node1->right = node4;
+    node2->left = node3;
+    node4->left = node5;
+    node4->right = node6;
+
+    return node1;
+}
 
 
 //单值二叉树
@@ -133,14 +170,14 @@ bool isSymmetric(struct TreeNode* root)
  }
 
 
- int main()
- {
-     char a[30] = "ABD##E#H##CF##G## ";
-     int i = 0;
-     BTNode* root = CreateTree(a, &i);
-     PrevPrint(root);
-     return 0;
- }
+ //int main()
+ //{
+ //    char a[30] = "ABD##E#H##CF##G## ";
+ //    int i = 0;
+ //    BTNode* root = CreateTree(a, &i);
+ //    PrevPrint(root);
+ //    return 0;
+ //}
 
 
 
@@ -184,4 +221,107 @@ bool isSymmetric(struct TreeNode* root)
      free(root);
  }
 
+ //层序遍历
+ void TreeLevelOrder(BTNode* root)
+ {
+     //队列初始化
+     Queue q;
+     QueueInit(&q);
 
+     //根节点入队
+     if (root)
+         QueuePush(&q, root);
+
+     //遍历队列
+     while (!QueueEmpty(&q))
+     {
+         BTNode* front = QueueFront(&q);
+         QueuePop(&q);
+         printf("%d ", front->val);
+
+         if (front->left)
+             QueuePush(&q, root->left);
+
+         if (front->right)
+             QueuePush(&q, root->right);
+     }
+
+     QueueDestroy(&q);
+ }
+
+
+
+
+ //判断一颗二叉树是否是完全二叉树
+ bool TreeComplete(BTNode* root)
+ {
+     Queue q;
+     QueueInit(&q);
+     if (root)
+         QueuePush(&q, root);
+
+     //第一次层序遍历
+     while (!QueueEmpty(&q))
+     {
+         BTNode* front = QueueFront(&q);
+         QueuePop(&q);
+
+         //遇到第一个空
+         if (front == NULL)
+         {
+             break;
+         }
+
+         QueuePush(&q, front->left);
+         QueuePush(&q, front->right);
+     }
+
+     //接着进行第二次层序遍历
+     while (!QueueEmpty(&q))
+     {
+         BTNode* front = QueueFront(&q);
+         QueuePop(&q);
+
+         //遇到非空->不是完全二叉树  直接销毁返回false
+         if (front)
+         {
+             QueueDestroy(&q);
+             return false;
+         }
+     }
+
+     //是完全二叉树
+     QueueDestroy(&q);
+     return true;
+ }
+
+//int main()
+// {
+//     BTNode* root = CreateBinaryTree();
+//     if (TreeComplete(root))
+//         printf("是完全二叉树！");
+//     else
+//         printf("不是完全二叉树！\n");
+//
+//     return 0;
+// }
+
+
+typedef int BTDataType;
+
+// 二叉链
+struct BinaryTreeNode4
+{
+    struct BinTreeNode* left;//左孩子
+    struct BinTreeNode* right;//右孩子
+    BTDataType data;//值
+};
+
+// 三叉链
+struct BinaryTreeNode12
+{
+    struct BinTreeNode* parent;//双亲
+    struct BinTreeNode* left;//左孩子
+    struct BinTreeNode* right;//右孩子
+    BTDataType data;//值
+};
