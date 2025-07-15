@@ -160,3 +160,5 @@ int main()
 	printf("%d ", missingNumber(arr, sizeof(arr) / sizeof(arr[0])));
 	return 0;
 }
+
+		
