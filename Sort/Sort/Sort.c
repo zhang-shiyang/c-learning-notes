@@ -32,3 +32,16 @@ void InsertSort(int* a, int n)
 	}
 }
 
+void BubbleSort(int* a, int n)
+{
+	//р╩лк
+	for (int i = 0; i < n; i++)
+	{
+		if (a[i] > a[i + 1])
+		{
+			int temp = a[i];
+			a[i] = a[i + 1];
+			a[i + 1] = temp;
+		}
+	}
+}
