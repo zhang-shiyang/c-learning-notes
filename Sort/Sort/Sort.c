@@ -157,3 +157,262 @@ void SelectSort(int* a, int n)
 		end--;
 	}
 }
+
+void AdjustDown(int* a, int n, int parent)
+{
+	//先假设左孩子小
+	int child = parent * 2 + 1;
+
+	while (child < n)
+	{
+		//先找到较小孩子
+		if (child + 1 < n && a[child + 1] < a[child])
+		{
+			++child;
+		}
+
+		if (a[child] < a[parent])
+		{
+			Swap(&a[child], &a[parent]);
+			parent = child;
+			child = 2 * parent + 1;
+		}
+		else
+		{
+			break;
+		}
+	}
+}
+
+void HPSort(int* a, int n)
+{
+	//向下调整   O(N)
+	for (int i = (n - 1 - 1) / 2; i >= 0; i--)
+	{
+		AdjustDown(a, n, i);
+	}
+
+	//堆删除   O(N*logN)
+	int end = n - 1;
+	while (end > 0)
+	{
+		Swap(&a[0], &a[end]);
+		AdjustDown(a, end, 0);
+		--end;
+	}
+}
+
+
+int GetMidi(int* a, int left, int right)
+{
+	int midi = (left + right) / 2;
+
+	if (a[left] < a[midi])
+	{
+		if (a[midi] < a[right])
+		{
+			return midi;
+		}
+		else if (a[left] < a[right])
+		{
+			return right;
+		}
+		else
+		{
+			return left;
+		}
+	}
+	else
+	{
+		if (a[midi] > a[right])
+		{
+			return midi;
+		}
+		else if (a[left] > a[right])
+		{
+			return right;
+		}
+		else
+		{
+			return left;
+		}
+	}
+}
+
+
+//hoare
+int PartSort1(int* a, int left, int right)
+{
+	//小区间优化
+	if (right - left + 1 < 10)
+	{
+		InsertSort(a, right - left + 1);
+	}
+	else
+	{
+		//三数取中
+		int midi = GetMidi(a, left, right);
+		Swap(&a[left], &a[midi]);
+
+		int keyi = left;
+		int begin = left, end = right;
+
+		while (begin < end)
+		{
+			//右边找小
+			while (begin < end && a[end] >= a[keyi])
+			{
+				--end;
+			}
+			//左边找大
+			while (begin < end && a[begin] <= a[keyi])
+			{
+				++begin;
+			}
+
+			//交换
+			Swap(&a[begin], &a[end]);
+		}
+
+		//相遇后
+		Swap(&a[keyi], &a[begin]);
+		return begin;
+	}
+}
+
+//前后指针
+int PartSort2(int* a, int left, int right)
+{
+	//三数取中
+	int midi = GetMidi(a, left, right);
+	Swap(&a[left], &a[midi]);
+
+	int keyi = left;
+	int prev = left;
+	int cur = prev + 1;
+
+	while (cur <= right)
+	{
+		//找到小，prev++，再交换
+		if (a[cur] < a[keyi] && ++prev != cur)
+		{
+			Swap(&a[prev], &a[cur]);
+		}
+
+		cur++;
+	}
+
+	Swap(&a[keyi], &a[prev]);
+	return prev;
+}
+
+
+void QuickSort(int* a, int left, int right)
+{
+	//返回条件
+	if (left >= right)
+		return;
+
+	int keyi = PartSort1(a, left, right);
+
+	//递归
+	//[left ,keyi-1] keyi [keyi+1,right]
+	QuickSort(a, left, keyi - 1);
+	QuickSort(a, keyi + 1, right);	
+}
+
+
+#include"Stack.h"
+//非递归
+void QuickSortNorR(int* a, int left, int right)
+{
+	ST st;
+	STInit(&st);
+	STPush(&st, right);//先压入右边界
+	STPush(&st, left); //再压入左边界
+
+	while (!STEmpty(&st))
+	{
+		int begin = STTop(&st);
+		STPop(&st);	//弹出左边界
+		int end = STTop(&st);
+		STPop(&st);	//弹出右边界
+
+		int keyi = PartSort2(a, begin, end);//分割区间，获取基准值下标
+
+		//[begin,key-1] keyi [keyi+1,end]
+		//右区间
+		if (keyi + 1 < end)
+		{
+			STPush(&st, end);//压入右边界
+			STPush(&st, keyi + 1);//压入左边界
+		}
+
+		//左区间
+		if (begin < keyi - 1)
+		{
+			STPush(&st, keyi - 1);//压入右边界
+			STPush(&st, begin);//压入左边界
+		}
+	}
+}
+
+
+void _MergeSort(int* a, int* tmp, int begin, int end)
+{
+	//递归
+	if (begin >= end)
+		return;
+
+	int mid = (begin + end);
+	_MergeSort(a, tmp, begin, mid);
+	_MergeSort(a, tmp, mid + 1, end);
+
+
+	//归并
+	int mid = (begin + end) / 2;
+	int begin1 = begin, end1 = mid;
+	int begin2 = mid + 1, end2 = end;
+	int i = begin;
+
+	while (begin1 <= end1 && begin2 <= end2)
+	{
+		if (a[begin1] < a[begin2])
+		{
+			tmp[i++] = a[begin1++];
+		}
+		else
+		{
+			tmp[i++] = a[begin2++];
+		}
+	}
+
+	//begin1走完
+	while (begin2 <= end2)
+	{
+		tmp[i++] = a[begin2++];
+	}
+
+	//begin2走完
+	while (begin1 <= end1)
+	{
+		tmp[i++] = a[begin1++];
+	}
+
+	memcpy(a + begin, tmp + begin, (end - begin + 1) * sizeof(int));
+}
+
+void MergeSort(int* a, int n)
+{
+	int* tmp = (int*)malloc(sizeof(int) * n);
+	if (tmp == NULL)
+	{
+		perror("malloc fail");
+		return;
+	}
+
+	_MergeSort(a, tmp, 0, n - 1);
+
+	free(tmp);
+	tmp = NULL;
+}
