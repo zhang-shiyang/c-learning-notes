@@ -94,11 +94,11 @@ void BubbleSort(int* a, int n)
 
 void ShellSort(int* a, int n)
 {
-	int gap = 10;
+	int gap = n;
 
 	while (gap > 1)
 	{
-		gap = gap / 3 + 1;
+		gap = gap / 3 + 1;//+1保证最后一个gap一定是1
 
 		//多组并着走
 		for (int i = 0; i < n - gap; i++)
@@ -160,18 +160,18 @@ void SelectSort(int* a, int n)
 
 void AdjustDown(int* a, int n, int parent)
 {
-	//先假设左孩子小
+	//先假设左孩子大
 	int child = parent * 2 + 1;
 
 	while (child < n)
 	{
-		//先找到较小孩子
-		if (child + 1 < n && a[child + 1] < a[child])
+		//先找到较大孩子
+		if (child + 1 < n && a[child + 1] > a[child])
 		{
 			++child;
 		}
 
-		if (a[child] < a[parent])
+		if (a[child] > a[parent])
 		{
 			Swap(&a[child], &a[parent]);
 			parent = child;
@@ -240,13 +240,15 @@ int GetMidi(int* a, int left, int right)
 }
 
 
+
 //hoare
 int PartSort1(int* a, int left, int right)
 {
 	//小区间优化
-	if (right - left + 1 < 10)
+	if ((right - left + 1) < 10)
 	{
-		InsertSort(a, right - left + 1);
+		InsertSort(a + left, right - left + 1);
+		return right;
 	}
 	else
 	{
@@ -279,6 +281,8 @@ int PartSort1(int* a, int left, int right)
 		return begin;
 	}
 }
+
+
 
 //前后指针
 int PartSort2(int* a, int left, int right)
@@ -323,7 +327,7 @@ void QuickSort(int* a, int left, int right)
 
 
 #include"Stack.h"
-//非递归
+//非递归  使用栈
 void QuickSortNorR(int* a, int left, int right)
 {
 	ST st;
@@ -364,13 +368,13 @@ void _MergeSort(int* a, int* tmp, int begin, int end)
 	if (begin >= end)
 		return;
 
-	int mid = (begin + end);
+	int mid = (begin + end) / 2;
 	_MergeSort(a, tmp, begin, mid);
 	_MergeSort(a, tmp, mid + 1, end);
 
 
 	//归并
-	int mid = (begin + end) / 2;
+	mid = (begin + end) / 2;
 	int begin1 = begin, end1 = mid;
 	int begin2 = mid + 1, end2 = end;
 	int i = begin;
@@ -399,6 +403,7 @@ void _MergeSort(int* a, int* tmp, int begin, int end)
 		tmp[i++] = a[begin1++];
 	}
 
+	//拷贝回去
 	memcpy(a + begin, tmp + begin, (end - begin + 1) * sizeof(int));
 }
 
@@ -415,4 +420,117 @@ void MergeSort(int* a, int n)
 
 	free(tmp);
 	tmp = NULL;
+}
+
+
+//非递归  使用循环
+void MergeSortNorR(int* a, int n)
+{
+	int* tmp = (int*)malloc(sizeof(int) * n);
+	if (tmp == NULL)
+	{
+		perror("malloc fail");
+		return;
+	}
+
+	int gap = 1;
+	while (gap < n)
+	{
+		//一趟
+		for (int i = 0; i < n; i += 2 * gap)
+		{
+			int begin1 = i, end1 = i + gap - 1;
+			int begin2 = i + gap, end2 = i + 2 * gap - 1;
+		
+			//检查越界
+			if (begin2 >= n)
+				break;
+
+			if (end2 >= n)
+				end2 = n - 1;
+
+			int j = i;
+
+			//归并
+			while (begin1 <= end1 && begin2 <= end2)
+			{
+				if (a[begin1] < a[begin2])
+				{
+					tmp[j++] = a[begin1++];
+				}
+				else
+				{
+					tmp[j++] = a[begin2++];
+				}
+			}
+
+			//begin1走完
+			while (begin2 <= end2)
+			{
+				tmp[j++] = a[begin2++];
+			}
+
+			//begin2走完
+			while (begin1 <= end1)
+			{
+				tmp[j++] = a[begin1++];
+			}
+
+			//拷贝回去
+			memcpy(a + i, tmp + i, sizeof(int) * (end2 - i + 1));
+		}
+		
+		gap *= 2;
+	}
+
+	//释放
+	free(tmp);
+	tmp = NULL;
+}
+
+void CountSort(int* a, int n)
+{
+	//找到最小最大值
+	int min = a[0], max = a[0];
+	for (int i = 0; i < n; i++)
+	{
+		if (a[i] < min)
+		{
+			min = a[i];
+		}
+
+		if (a[i] > max)
+		{
+			max = a[i];
+		}
+	}
+
+	//开辟一块大小为max-min+1长度的数组
+	int range = max - min + 1;
+	int* count = (int*)calloc(range, sizeof(int));
+	if (count == NULL)
+	{
+		perror("calloc fail");
+		return;
+	}
+
+	//统计次数
+	for (int i = 0; i < n; i++)
+	{
+		count[a[i] - min]++;//将值映射到count的下标
+	}
+
+	//排序  依次还原即可
+	int j = 0;
+	for (int i = 0; i < range; i++)
+	{
+		while (count[i]--)
+		{
+			a[j++] = i + min;
+		}
+	}
+
+	//释放
+	free(count);
+	
 }
